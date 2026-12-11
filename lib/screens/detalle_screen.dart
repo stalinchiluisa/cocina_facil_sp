@@ -1,14 +1,98 @@
 
 import 'package:material_ui/material_ui.dart';
 import '../models/receta.dart';
+import '../services/favoritos_service.dart';
 
-class DetalleScreen extends StatelessWidget {
+class DetalleScreen extends StatefulWidget {
   final Receta receta;
 
   const DetalleScreen({
     super.key,
     required this.receta,
   });
+
+  @override
+  State<DetalleScreen> createState() =>
+      _DetalleScreenState();
+}
+
+class _DetalleScreenState extends State<DetalleScreen> {
+  final servicio = FavoritosService();
+
+  Receta get receta => widget.receta;
+
+  bool? favorito;
+  bool ocupado = true;
+
+  @override
+  void initState() {
+    super.initState();
+    cargarFavorito();
+  }
+
+  Future<void> cargarFavorito() async {
+    setState(() => ocupado = true);
+
+    try {
+      final resultado = await servicio.esFavorito(receta.id);
+
+      if (!mounted) return;
+      setState(() => favorito = resultado);
+    } catch (e) {
+      if (!mounted) return;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('No se pudo consultar favoritos'),
+        ),
+      );
+    } finally {
+      if (mounted) {
+        setState(() => ocupado = false);
+      }
+    }
+  }
+
+  Future<void> cambiarFavorito() async {
+    setState(() => ocupado = true);
+
+    try {
+      final nuevoEstado = favorito != true;
+
+      if (nuevoEstado) {
+        await servicio.agregarFavorito(receta.id);
+      } else {
+        await servicio.eliminarFavorito(receta.id);
+      }
+
+      if (!mounted) return;
+
+      setState(() => favorito = nuevoEstado);
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            nuevoEstado
+                ? 'Receta guardada en favoritos'
+                : 'Receta eliminada de favoritos',
+          ),
+        ),
+      );
+    } catch (e) {
+      if (!mounted) return;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('No se pudo actualizar favoritos'),
+        ),
+      );
+    } finally {
+      if (mounted) {
+        setState(() => ocupado = false);
+      }
+    }
+  }
+
 
   @override
   Widget build(BuildContext context) {
@@ -19,6 +103,28 @@ class DetalleScreen extends StatelessWidget {
         title: const Text('Detalle de receta'),
         backgroundColor: const Color(0xFF285943),
         foregroundColor: Colors.white,
+
+actions: [
+  IconButton(
+    tooltip: 'Guardar o eliminar favorito',
+    icon: Icon(
+      favorito == true
+          ? Icons.favorite
+          : Icons.favorite_border,
+      color: favorito == true
+          ? Colors.redAccent
+          : Colors.white,
+      size: 28,
+    ),
+    onPressed: ocupado
+        ? null
+        : favorito == null
+            ? cargarFavorito
+            : cambiarFavorito,
+  ),
+  const SizedBox(width: 12),
+],
+
       ),
       body: Center(
         child: ConstrainedBox(
