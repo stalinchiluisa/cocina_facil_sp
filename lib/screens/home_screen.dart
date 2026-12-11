@@ -6,7 +6,16 @@ import '../widgets/receta_card.dart';
 import 'favoritos_screen.dart';
 
 class HomeScreen extends StatefulWidget {
-  const HomeScreen({super.key});
+  final bool modoOscuro;
+  final bool guardandoTema;
+  final Future<void> Function(bool) onCambiarTema;
+
+  const HomeScreen({
+    super.key,
+    required this.modoOscuro,
+    required this.guardandoTema,
+    required this.onCambiarTema,
+  });
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
@@ -67,6 +76,39 @@ void dispose() {
         centerTitle: true,
 
 actions: [
+
+const Icon(
+  Icons.dark_mode,
+  color: Colors.white,
+),
+
+Tooltip(
+  message: 'Activar o desactivar modo oscuro',
+  child: Switch(
+    value: widget.modoOscuro,
+    onChanged: widget.guardandoTema
+        ? null
+        : (valor) async {
+            try {
+              await widget.onCambiarTema(valor);
+            } catch (e) {
+              if (!mounted) return;
+
+              ScaffoldMessenger.of(this.context)
+                  .showSnackBar(
+                const SnackBar(
+                  content: Text(
+                    'No se pudo guardar el tema',
+                  ),
+                ),
+              );
+            }
+          },
+  ),
+),
+
+const SizedBox(width: 8),
+
   IconButton(
     tooltip: 'Mis recetas favoritas',
     icon: const Icon(
