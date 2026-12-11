@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../models/receta.dart';
 import '../services/favoritos_service.dart';
 import '../services/receta_service.dart';
-import 'detalle_screen.dart';
+import '../widgets/receta_card.dart';
 
 class FavoritosScreen extends StatefulWidget {
   const FavoritosScreen({super.key});
@@ -45,13 +45,69 @@ class _FavoritosScreenState extends State<FavoritosScreen> {
     });
   }
 
+  Widget encabezado(int cantidad) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(22),
+      decoration: BoxDecoration(
+        gradient: const LinearGradient(
+          colors: [Color(0xFF183E30), Color(0xFF397D55)],
+        ),
+        borderRadius: BorderRadius.circular(22),
+      ),
+      child: Row(
+        children: [
+          const Icon(Icons.favorite, color: Color(0xFFB9DFC5), size: 48),
+          const SizedBox(width: 18),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Text(
+                  'Tus recetas guardadas',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 22,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                const Text(
+                  'Disfruta de tus platos favoritos.',
+                  style: TextStyle(color: Colors.white70),
+                ),
+                const SizedBox(height: 10),
+                Text(
+                  '$cantidad recetas guardadas',
+                  style: const TextStyle(
+                    color: Color(0xFFB9DFC5),
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
+    final colores = Theme.of(context).colorScheme;
+
     return Scaffold(
       appBar: AppBar(
         title: const Text('Mis recetas favoritas'),
         backgroundColor: const Color(0xFF285943),
         foregroundColor: Colors.white,
+        actions: [
+          IconButton(
+            tooltip: 'Actualizar favoritos',
+            icon: const Icon(Icons.refresh),
+            onPressed: actualizar,
+          ),
+        ],
       ),
       body: Center(
         child: ConstrainedBox(
@@ -68,7 +124,13 @@ class _FavoritosScreenState extends State<FavoritosScreen> {
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      const Text('No se pudieron cargar los favoritos'),
+                      const Icon(Icons.wifi_off, size: 60),
+                      const SizedBox(height: 15),
+                      const Text(
+                        'No se pudieron cargar los favoritos',
+                        textAlign: TextAlign.center,
+                      ),
+                      const SizedBox(height: 15),
                       ElevatedButton(
                         onPressed: actualizar,
                         child: const Text('Reintentar'),
@@ -80,54 +142,42 @@ class _FavoritosScreenState extends State<FavoritosScreen> {
 
               final lista = snapshot.data ?? [];
 
-              if (lista.isEmpty) {
-                return const Center(
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(
-                        Icons.favorite_border,
-                        size: 80,
-                        color: Color(0xFF285943),
-                      ),
-                      SizedBox(height: 20),
-                      Text('Aún no tienes recetas favoritas'),
-                      SizedBox(height: 8),
-                      Text('Guarda las recetas que más te gusten'),
-                    ],
-                  ),
-                );
-              }
-
               return ListView.builder(
                 padding: const EdgeInsets.all(20),
-                itemCount: lista.length,
+                itemCount: lista.isEmpty ? 2 : lista.length + 1,
                 itemBuilder: (context, index) {
-                  final receta = lista[index];
+                  if (index == 0) {
+                    return encabezado(lista.length);
+                  }
 
-                  return Card(
-                    elevation: 3,
-                    margin: const EdgeInsets.only(bottom: 12),
-                    child: ListTile(
-                      contentPadding: const EdgeInsets.all(15),
-                      leading: const Icon(
-                        Icons.favorite,
-                        color: Colors.redAccent,
-                      ),
-                      title: Text(receta.nombre),
-                      subtitle: Text(receta.categoria),
-                      trailing: const Icon(Icons.chevron_right),
-                      onTap: () async {
-                        await Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) => DetalleScreen(receta: receta),
+                  if (lista.isEmpty) {
+                    return Padding(
+                      padding: const EdgeInsets.all(30),
+                      child: Column(
+                        children: [
+                          Icon(
+                            Icons.favorite_border,
+                            size: 80,
+                            color: colores.primary,
                           ),
-                        );
+                          const SizedBox(height: 20),
+                          const Text(
+                            'Aún no tienes recetas favoritas',
+                            textAlign: TextAlign.center,
+                          ),
+                          const SizedBox(height: 8),
+                          const Text(
+                            'Guarda las recetas que más te gusten',
+                            textAlign: TextAlign.center,
+                          ),
+                        ],
+                      ),
+                    );
+                  }
 
-                        actualizar();
-                      },
-                    ),
+                  return RecetaCard(
+                    receta: lista[index - 1],
+                    alRegresar: actualizar,
                   );
                 },
               );

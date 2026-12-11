@@ -5,13 +5,14 @@ import '../screens/detalle_screen.dart';
 
 class RecetaCard extends StatelessWidget {
   final Receta receta;
+  final VoidCallback? alRegresar;
 
-  const RecetaCard({super.key, required this.receta});
+  const RecetaCard({super.key, required this.receta, this.alRegresar});
 
   Widget imagenAlternativa() {
     return Container(
-      width: 80,
-      height: 80,
+      width: 100,
+      height: 100,
       color: const Color(0xFFE0EDE4),
       child: const Icon(Icons.restaurant, color: Color(0xFF285943), size: 35),
     );
@@ -28,13 +29,15 @@ class RecetaCard extends StatelessWidget {
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
-        onTap: () {
-          Navigator.push(
+        onTap: () async {
+          await Navigator.push(
             context,
             MaterialPageRoute(
               builder: (context) => DetalleScreen(receta: receta),
             ),
           );
+
+          alRegresar?.call();
         },
         child: Padding(
           padding: const EdgeInsets.all(12),
