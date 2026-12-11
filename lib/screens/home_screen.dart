@@ -1,8 +1,33 @@
 
 import 'package:flutter/material.dart';
+import '../models/receta.dart';
+import '../widgets/receta_card.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
+
+  static const recetas = [
+    Receta(
+      id: '1',
+      nombre: 'Ensalada mediterránea',
+      categoria: 'Comida saludable',
+    ),
+    Receta(
+      id: '2',
+      nombre: 'Pasta italiana',
+      categoria: 'Comida internacional',
+    ),
+    Receta(
+      id: '3',
+      nombre: 'Pollo al horno',
+      categoria: 'Plato principal',
+    ),
+    Receta(
+      id: '4',
+      nombre: 'Torta de chocolate',
+      categoria: 'Postres',
+    ),
+  ];
 
   @override
   Widget build(BuildContext context) {
@@ -13,26 +38,47 @@ class HomeScreen extends StatelessWidget {
         foregroundColor: Colors.white,
         centerTitle: true,
       ),
-      body: const Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(
-              Icons.restaurant_menu,
-              size: 90,
-              color: Color(0xFF285943),
+      body: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 700),
+          child: Padding(
+            padding: const EdgeInsets.all(20),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Text(
+                  '¿Qué cocinamos hoy?',
+                  style: TextStyle(
+                    fontSize: 26,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                const Text(
+                  'Descubre nuevas recetas y sabores',
+                ),
+                const SizedBox(height: 20),
+                const Text(
+                  'Recetas populares',
+                  style: TextStyle(
+                    fontSize: 20,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                const SizedBox(height: 10),
+                Expanded(
+                  child: ListView.builder(
+                    itemCount: recetas.length,
+                    itemBuilder: (context, index) {
+                      return RecetaCard(
+                        receta: recetas[index],
+                      );
+                    },
+                  ),
+                ),
+              ],
             ),
-            SizedBox(height: 20),
-            Text(
-              '¿Qué cocinamos hoy?',
-              style: TextStyle(
-                fontSize: 26,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-            SizedBox(height: 12),
-            Text('Descubre nuevas recetas y sabores'),
-          ],
+          ),
         ),
       ),
     );
