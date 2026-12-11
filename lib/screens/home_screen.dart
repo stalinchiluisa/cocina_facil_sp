@@ -1,33 +1,32 @@
 
 import 'package:material_ui/material_ui.dart';
 import '../models/receta.dart';
+import '../services/receta_service.dart';
 import '../widgets/receta_card.dart';
 
-class HomeScreen extends StatelessWidget {
+class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 
-  static const recetas = [
-    Receta(
-      id: '1',
-      nombre: 'Ensalada mediterránea',
-      categoria: 'Comida saludable',
-    ),
-    Receta(
-      id: '2',
-      nombre: 'Pasta italiana',
-      categoria: 'Comida internacional',
-    ),
-    Receta(
-      id: '3',
-      nombre: 'Pollo al horno',
-      categoria: 'Plato principal',
-    ),
-    Receta(
-      id: '4',
-      nombre: 'Torta de chocolate',
-      categoria: 'Postres',
-    ),
-  ];
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+  final RecetaService servicio = RecetaService();
+
+  late Future<List<Receta>> recetas;
+
+  @override
+  void initState() {
+    super.initState();
+    recetas = servicio.obtenerRecetas();
+  }
+
+  void reintentar() {
+    setState(() {
+      recetas = servicio.obtenerRecetas();
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -59,7 +58,7 @@ class HomeScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 20),
                 const Text(
-                  'Recetas populares',
+                  'Recetas del mundo',
                   style: TextStyle(
                     fontSize: 20,
                     fontWeight: FontWeight.bold,
@@ -67,11 +66,57 @@ class HomeScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 10),
                 Expanded(
-                  child: ListView.builder(
-                    itemCount: recetas.length,
-                    itemBuilder: (context, index) {
-                      return RecetaCard(
-                        receta: recetas[index],
+                  child: FutureBuilder<List<Receta>>(
+                    future: recetas,
+                    builder: (context, snapshot) {
+                      if (snapshot.connectionState ==
+                          ConnectionState.waiting) {
+                        return const Center(
+                          child: CircularProgressIndicator(),
+                        );
+                      }
+
+                      if (snapshot.hasError) {
+                        return Center(
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              const Icon(
+                                Icons.wifi_off,
+                                size: 60,
+                              ),
+                              const SizedBox(height: 15),
+                              const Text(
+                                'No se pudieron cargar las recetas',
+                                textAlign: TextAlign.center,
+                              ),
+                              const SizedBox(height: 15),
+                              ElevatedButton(
+                                onPressed: reintentar,
+                                child: const Text('Reintentar'),
+                              ),
+                            ],
+                          ),
+                        );
+                      }
+
+                      final lista = snapshot.data ?? [];
+
+                      if (lista.isEmpty) {
+                        return const Center(
+                          child: Text(
+                            'No se encontraron recetas',
+                          ),
+                        );
+                      }
+
+                      return ListView.builder(
+                        itemCount: lista.length,
+                        itemBuilder: (context, index) {
+                          return RecetaCard(
+                            receta: lista[index],
+                          );
+                        },
                       );
                     },
                   ),
