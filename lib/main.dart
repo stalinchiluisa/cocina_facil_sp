@@ -1,6 +1,6 @@
-
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
 import 'screens/home_screen.dart';
 
 Future<void> main() async {
@@ -11,8 +11,7 @@ Future<void> main() async {
   bool modoOscuro = false;
 
   try {
-    modoOscuro =
-        await preferencias.getBool('modo_oscuro') ?? false;
+    modoOscuro = await preferencias.getBool('modo_oscuro') ?? false;
   } catch (e) {
     debugPrint('No se pudo recuperar el tema: $e');
   }
@@ -23,10 +22,7 @@ Future<void> main() async {
 class MyApp extends StatefulWidget {
   final bool modoOscuroInicial;
 
-  const MyApp({
-    super.key,
-    this.modoOscuroInicial = false,
-  });
+  const MyApp({super.key, this.modoOscuroInicial = false});
 
   @override
   State<MyApp> createState() => _MyAppState();
@@ -84,9 +80,7 @@ class _MyAppState extends State<MyApp> {
         useMaterial3: true,
       ),
 
-      themeMode: modoOscuro
-          ? ThemeMode.dark
-          : ThemeMode.light,
+      themeMode: modoOscuro ? ThemeMode.dark : ThemeMode.light,
 
       home: HomeScreen(
         modoOscuro: modoOscuro,

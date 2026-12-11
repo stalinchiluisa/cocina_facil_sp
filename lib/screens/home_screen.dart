@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../models/receta.dart';
 import '../services/receta_service.dart';
 import '../widgets/receta_card.dart';
+import '../widgets/encabezado_widget.dart';
 import 'favoritos_screen.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -39,6 +40,7 @@ class _HomeScreenState extends State<HomeScreen> {
     if (formularioKey.currentState?.validate() != true) {
       return;
     }
+
     setState(() {
       ultimaBusqueda = buscador.text.trim();
       recetas = servicio.obtenerRecetas(busqueda: ultimaBusqueda);
@@ -57,56 +59,7 @@ class _HomeScreenState extends State<HomeScreen> {
     super.dispose();
   }
 
-  // Encabezado principal
-  Widget encabezado() {
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          colors: [Color(0xFF183E30), Color(0xFF397D55)],
-        ),
-        borderRadius: BorderRadius.circular(22),
-      ),
-      child: const Row(
-        children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'DESCUBRE NUEVOS SABORES',
-                  style: TextStyle(
-                    color: Color(0xFFB9DFC5),
-                    fontSize: 11,
-                    letterSpacing: 1.5,
-                  ),
-                ),
-                SizedBox(height: 8),
-                Text(
-                  '¿Qué cocinamos hoy?',
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 26,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-                SizedBox(height: 8),
-                Text(
-                  'Encuentra inspiración para tu próxima comida.',
-                  style: TextStyle(color: Colors.white70, fontSize: 14),
-                ),
-              ],
-            ),
-          ),
-          SizedBox(width: 12),
-          Icon(Icons.restaurant_menu, size: 55, color: Color(0xFFB9DFC5)),
-        ],
-      ),
-    );
-  }
-
-  // Formulario de búsqueda con dos validaciones
+  // Formulario con dos reglas de validacion
   Widget formularioBusqueda() {
     return Form(
       key: formularioKey,
@@ -137,7 +90,7 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  // Botones de búsqueda rápida
+  // Botones de busqueda rapida
   Widget categorias() {
     return Wrap(
       spacing: 8,
@@ -162,7 +115,7 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  // Interruptor del modo oscuro
+  // Cambio de tema claro y oscuro
   Future<void> cambiarTema(bool valor) async {
     try {
       await widget.onCambiarTema(valor);
@@ -222,7 +175,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     return Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        encabezado(),
+                        const EncabezadoWidget(),
                         const SizedBox(height: 20),
                         formularioBusqueda(),
                         const SizedBox(height: 20),
@@ -254,6 +207,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       child: Center(child: CircularProgressIndicator()),
                     );
                   }
+
                   if (snapshot.hasError) {
                     return Column(
                       children: [
@@ -266,6 +220,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       ],
                     );
                   }
+
                   if (lista.isEmpty) {
                     return const Center(
                       child: Text('No se encontraron recetas'),

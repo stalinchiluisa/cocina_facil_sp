@@ -1,19 +1,15 @@
-
 import 'package:material_ui/material_ui.dart';
+
 import '../models/receta.dart';
 import '../services/favoritos_service.dart';
 
 class DetalleScreen extends StatefulWidget {
   final Receta receta;
 
-  const DetalleScreen({
-    super.key,
-    required this.receta,
-  });
+  const DetalleScreen({super.key, required this.receta});
 
   @override
-  State<DetalleScreen> createState() =>
-      _DetalleScreenState();
+  State<DetalleScreen> createState() => _DetalleScreenState();
 }
 
 class _DetalleScreenState extends State<DetalleScreen> {
@@ -42,9 +38,7 @@ class _DetalleScreenState extends State<DetalleScreen> {
       if (!mounted) return;
 
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('No se pudo consultar favoritos'),
-        ),
+        const SnackBar(content: Text('No se pudo consultar favoritos')),
       );
     } finally {
       if (mounted) {
@@ -82,9 +76,7 @@ class _DetalleScreenState extends State<DetalleScreen> {
       if (!mounted) return;
 
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('No se pudo actualizar favoritos'),
-        ),
+        const SnackBar(content: Text('No se pudo actualizar favoritos')),
       );
     } finally {
       if (mounted) {
@@ -92,7 +84,6 @@ class _DetalleScreenState extends State<DetalleScreen> {
       }
     }
   }
-
 
   @override
   Widget build(BuildContext context) {
@@ -104,27 +95,22 @@ class _DetalleScreenState extends State<DetalleScreen> {
         backgroundColor: const Color(0xFF285943),
         foregroundColor: Colors.white,
 
-actions: [
-  IconButton(
-    tooltip: 'Guardar o eliminar favorito',
-    icon: Icon(
-      favorito == true
-          ? Icons.favorite
-          : Icons.favorite_border,
-      color: favorito == true
-          ? Colors.redAccent
-          : Colors.white,
-      size: 28,
-    ),
-    onPressed: ocupado
-        ? null
-        : favorito == null
-            ? cargarFavorito
-            : cambiarFavorito,
-  ),
-  const SizedBox(width: 12),
-],
-
+        actions: [
+          IconButton(
+            tooltip: 'Guardar o eliminar favorito',
+            icon: Icon(
+              favorito == true ? Icons.favorite : Icons.favorite_border,
+              color: favorito == true ? Colors.redAccent : Colors.white,
+              size: 28,
+            ),
+            onPressed: ocupado
+                ? null
+                : favorito == null
+                ? cargarFavorito
+                : cambiarFavorito,
+          ),
+          const SizedBox(width: 12),
+        ],
       ),
       body: Center(
         child: ConstrainedBox(
@@ -146,10 +132,7 @@ actions: [
                         return const SizedBox(
                           height: 150,
                           child: Center(
-                            child: Icon(
-                              Icons.restaurant,
-                              size: 80,
-                            ),
+                            child: Icon(Icons.restaurant, size: 80),
                           ),
                         );
                       },
@@ -177,10 +160,7 @@ actions: [
 
                 const Text(
                   'Ingredientes',
-                  style: TextStyle(
-                    fontSize: 22,
-                    fontWeight: FontWeight.bold,
-                  ),
+                  style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
                 ),
 
                 const SizedBox(height: 10),
@@ -204,21 +184,14 @@ actions: [
 
                 const Text(
                   'Preparación',
-                  style: TextStyle(
-                    fontSize: 22,
-                    fontWeight: FontWeight.bold,
-                  ),
+                  style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
                 ),
 
                 const SizedBox(height: 15),
 
                 Text(
-                  receta.instrucciones ??
-                      'Preparación no disponible',
-                  style: const TextStyle(
-                    fontSize: 16,
-                    height: 1.6,
-                  ),
+                  receta.instrucciones ?? 'Preparación no disponible',
+                  style: const TextStyle(fontSize: 16, height: 1.6),
                 ),
 
                 const SizedBox(height: 30),

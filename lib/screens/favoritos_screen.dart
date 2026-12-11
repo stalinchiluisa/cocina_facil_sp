@@ -1,5 +1,5 @@
-
 import 'package:material_ui/material_ui.dart';
+
 import '../models/receta.dart';
 import '../services/favoritos_service.dart';
 import '../services/receta_service.dart';
@@ -9,8 +9,7 @@ class FavoritosScreen extends StatefulWidget {
   const FavoritosScreen({super.key});
 
   @override
-  State<FavoritosScreen> createState() =>
-      _FavoritosScreenState();
+  State<FavoritosScreen> createState() => _FavoritosScreenState();
 }
 
 class _FavoritosScreenState extends State<FavoritosScreen> {
@@ -60,11 +59,8 @@ class _FavoritosScreenState extends State<FavoritosScreen> {
           child: FutureBuilder<List<Receta>>(
             future: favoritos,
             builder: (context, snapshot) {
-              if (snapshot.connectionState ==
-                  ConnectionState.waiting) {
-                return const Center(
-                  child: CircularProgressIndicator(),
-                );
+              if (snapshot.connectionState == ConnectionState.waiting) {
+                return const Center(child: CircularProgressIndicator());
               }
 
               if (snapshot.hasError) {
@@ -72,9 +68,7 @@ class _FavoritosScreenState extends State<FavoritosScreen> {
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      const Text(
-                        'No se pudieron cargar los favoritos',
-                      ),
+                      const Text('No se pudieron cargar los favoritos'),
                       ElevatedButton(
                         onPressed: actualizar,
                         child: const Text('Reintentar'),
@@ -127,8 +121,7 @@ class _FavoritosScreenState extends State<FavoritosScreen> {
                         await Navigator.push(
                           context,
                           MaterialPageRoute(
-                            builder: (context) =>
-                                DetalleScreen(receta: receta),
+                            builder: (context) => DetalleScreen(receta: receta),
                           ),
                         );
 
