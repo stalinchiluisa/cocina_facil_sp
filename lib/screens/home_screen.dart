@@ -15,6 +15,10 @@ class _HomeScreenState extends State<HomeScreen> {
   final RecetaService servicio = RecetaService();
 
   late Future<List<Receta>> recetas;
+  final formularioKey = GlobalKey<FormState>();
+final buscador = TextEditingController();
+
+String ultimaBusqueda = 'chicken';
 
   @override
   void initState() {
@@ -22,11 +26,35 @@ class _HomeScreenState extends State<HomeScreen> {
     recetas = servicio.obtenerRecetas();
   }
 
-  void reintentar() {
-    setState(() {
-      recetas = servicio.obtenerRecetas();
-    });
+  
+void buscarRecetas() {
+  if (formularioKey.currentState?.validate() != true) {
+    return;
   }
+
+  setState(() {
+    ultimaBusqueda = buscador.text.trim();
+
+    recetas = servicio.obtenerRecetas(
+      busqueda: ultimaBusqueda,
+    );
+  });
+}
+
+void reintentar() {
+  setState(() {
+    recetas = servicio.obtenerRecetas(
+      busqueda: ultimaBusqueda,
+    );
+  });
+}
+
+@override
+void dispose() {
+  buscador.dispose();
+  super.dispose();
+}
+
 
   @override
   Widget build(BuildContext context) {
@@ -56,6 +84,41 @@ class _HomeScreenState extends State<HomeScreen> {
                 const Text(
                   'Descubre nuevas recetas y sabores',
                 ),
+
+const SizedBox(height: 20),
+
+Form(
+  key: formularioKey,
+  child: TextFormField(
+    controller: buscador,
+    textInputAction: TextInputAction.search,
+    decoration: InputDecoration(
+      hintText: 'Buscar recetas...',
+      helperText: 'Ejemplo: pasta, pizza, beef',
+      prefixIcon: const Icon(Icons.search),
+      suffixIcon: IconButton(
+        icon: const Icon(Icons.arrow_forward),
+        onPressed: buscarRecetas,
+      ),
+      border: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(15),
+      ),
+    ),
+    validator: (valor) {
+      if (valor == null || valor.trim().isEmpty) {
+        return 'Escribe el nombre de una receta';
+      }
+
+      if (valor.trim().length < 3) {
+        return 'Ingresa al menos 3 caracteres';
+      }
+
+      return null;
+    },
+    onFieldSubmitted: (_) => buscarRecetas(),
+  ),
+),
+
                 const SizedBox(height: 20),
                 const Text(
                   'Recetas del mundo',
