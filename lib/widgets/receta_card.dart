@@ -1,6 +1,7 @@
 
 import 'package:material_ui/material_ui.dart';
 import '../models/receta.dart';
+import '../screens/detalle_screen.dart';
 
 class RecetaCard extends StatelessWidget {
   final Receta receta;
@@ -32,6 +33,16 @@ class RecetaCard extends StatelessWidget {
       margin: const EdgeInsets.symmetric(vertical: 8),
       clipBehavior: Clip.antiAlias,
       child: ListTile(
+        onTap: () {
+  Navigator.push(
+    context,
+    MaterialPageRoute(
+      builder: (context) => DetalleScreen(
+        receta: receta,
+      ),
+    ),
+  );
+},
         contentPadding: const EdgeInsets.all(12),
         leading: ClipRRect(
           borderRadius: BorderRadius.circular(12),
