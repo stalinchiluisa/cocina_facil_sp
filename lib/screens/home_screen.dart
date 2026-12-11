@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../models/receta.dart';
 import '../services/receta_service.dart';
 import '../widgets/receta_card.dart';
+import 'favoritos_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -64,6 +65,27 @@ void dispose() {
         backgroundColor: const Color(0xFF285943),
         foregroundColor: Colors.white,
         centerTitle: true,
+
+actions: [
+  IconButton(
+    tooltip: 'Mis recetas favoritas',
+    icon: const Icon(
+      Icons.favorite,
+      color: Colors.white,
+    ),
+    onPressed: () {
+      Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (context) =>
+              const FavoritosScreen(),
+        ),
+      );
+    },
+  ),
+  const SizedBox(width: 12),
+],
+
       ),
       body: Center(
         child: ConstrainedBox(
