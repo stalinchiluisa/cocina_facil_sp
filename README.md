@@ -276,9 +276,15 @@ Los fragmentos fueron incorporados y probados progresivamente en Visual Studio C
 
 La declaración detallada de uso de inteligencia artificial se incluirá en el informe académico.
 
+
 ## 13. Video demostrativo
 
-Enlace del video: pendiente de incorporar.
+El siguiente video presenta el funcionamiento real de Cocina Fácil SP, incluyendo la navegación, búsqueda de recetas, validaciones, favoritos, modo oscuro persistente y manejo de errores.
+
+**Duración:** 2 minutos y 58 segundos.
+
+[▶ Ver video demostrativo de Cocina Fácil SP](https://drive.google.com/file/d/1l8jIN8JzvHsKzaWwVFeQTTuW_a8wIKxv/view?usp=sharing)
+
 
 ## 14. Limitaciones
 
